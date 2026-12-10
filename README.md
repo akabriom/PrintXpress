@@ -1,6 +1,6 @@
-# CampusPrint
+# PrintXpress
 
-CampusPrint is a responsive campus printing website with a React + TypeScript student experience and a separate FastAPI service. This first foundation stage sets up navigation, page shells, a shared design system, environment based backend configuration, and an API health endpoint.
+PrintXpress is a responsive campus printing website with a React + TypeScript student experience and a separate FastAPI service. This foundation sets up navigation, page shells, a shared design system, environment based backend configuration, and an API health endpoint.
 
 ## Project layout
 

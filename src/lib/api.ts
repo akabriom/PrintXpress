@@ -8,6 +8,6 @@ export type ApiHealth = {
 
 export async function getApiHealth(signal?: AbortSignal): Promise<ApiHealth> {
   const response = await fetch(`${API_BASE_URL}/api/health`, { signal })
-  if (!response.ok) throw new Error(`CampusPrint API returned ${response.status}`)
+  if (!response.ok) throw new Error(`PrintXpress API returned ${response.status}`)
   return response.json() as Promise<ApiHealth>
 }

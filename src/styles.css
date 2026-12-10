@@ -301,3 +301,84 @@ h1,h2,h3,p { margin-top: 0; }
   .site-shell.is-home .header-inner { gap: 6px; }.site-shell.is-home .brand { gap: 6px; font-size: 14px; }.site-shell.is-home .brand-mark { width: 26px; height: 26px; }.site-shell.is-home .header-nav { gap: 6px; font-size: 8px; }.site-shell.is-home .header-nav .header-login { padding: 6px 7px; }
   .home-hero { min-height: 570px; padding-right: 13px; padding-left: 13px; }.home-hero h1 { font-size: 47px; }.home-feature-rail { gap: 9px; font-size: 7px; }.home-feature-rail svg { width: 13px; }.home-modes { padding-right: 15px; padding-left: 15px; }.home-brand-statement { padding: 18px 14px; }
 }
+
+/* Shared PrintXpress dark theme tokens and surfaces for portal pages. */
+:root {
+  --px-ink: #f3f5f8;
+  --px-muted: #a3a9b5;
+  --px-subtle: #747d8b;
+  --px-line: #292e38;
+  --px-line-strong: #3b4350;
+  --px-panel: #101319;
+  --px-panel-raised: #151a22;
+  --px-panel-soft: #191f28;
+  --px-blue: #b9d5ee;
+  --px-blue-soft: #88b3d9;
+  --px-shell: #08090d;
+  --px-radius: 14px;
+}
+
+.theme-surface { border: 1px solid var(--px-line); border-radius: var(--px-radius); color: var(--px-ink); background: var(--px-panel); box-shadow: 0 18px 48px #0003; }
+.theme-muted { color: var(--px-muted); }
+.theme-kicker { color: var(--px-blue); font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.theme-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid var(--px-line-strong); border-radius: 99px; color: var(--px-muted); background: var(--px-panel); }
+
+.site-shell:not(.is-home) { position: relative; min-height: 100vh; padding: 30px 0 38px; color: var(--px-ink); background: radial-gradient(ellipse at 50% 0%, #13517a 0%, #0b3a5e 27%, #062843 70%, #082d49 100%); }
+.site-shell:not(.is-home)::before { position: absolute; inset: 0; content: ''; pointer-events: none; opacity: .13; background-image: repeating-linear-gradient(0deg, #fff0 0 3px, #d5eeff09 4px), repeating-linear-gradient(90deg, #fff0 0 4px, #b5ddf608 5px); mask-image: linear-gradient(to bottom, #000 0%, transparent 90%); }
+.site-shell:not(.is-home) .site-header, .site-shell:not(.is-home) main, .site-shell:not(.is-home) .site-footer { position: relative; width: min(1280px, calc(100% - 64px)); margin-inline: auto; background: var(--px-shell); }
+.site-shell:not(.is-home) .site-header { z-index: 2; height: 72px; border: 1px solid var(--px-line); border-bottom: 0; border-radius: 25px 25px 0 0; }
+.site-shell:not(.is-home) main { flex: 1 0 auto; border-right: 1px solid var(--px-line); border-left: 1px solid var(--px-line); }
+.site-shell:not(.is-home) .site-footer { min-height: 72px; border: 1px solid var(--px-line); border-top-color: #202127; border-radius: 0 0 25px 25px; }
+.site-shell:not(.is-home) .header-inner, .site-shell:not(.is-home) .footer-inner { width: min(1120px, calc(100% - 64px)); }
+.site-shell:not(.is-home) .brand { color: var(--px-ink); }
+.site-shell:not(.is-home) .brand-light { color: var(--px-blue); }
+.site-shell:not(.is-home) .brand-mark { color: #11151b; background: #e7edf4; box-shadow: 0 0 22px #9bc9ef1c; }
+.site-shell:not(.is-home) .header-nav { color: #b7bdc8; }
+.site-shell:not(.is-home) .header-nav a:hover { color: #fff; }
+.site-shell:not(.is-home) .header-nav .header-login { color: #e2e8f0; border-color: var(--px-line-strong); background: var(--px-panel); }
+.site-shell:not(.is-home) .header-nav .header-login:hover { border-color: #738093; background: var(--px-panel-soft); }
+.site-shell:not(.is-home) .footer-inner { color: var(--px-subtle); }
+.site-shell:not(.is-home) .dashboard-page { position: relative; padding-top: 45px; padding-bottom: 54px; }
+.site-shell:not(.is-home) .eyebrow, .site-shell:not(.is-home) .welcome-stamp, .site-shell:not(.is-home) .empty-note { color: var(--px-blue-soft); }
+.site-shell:not(.is-home) .dashboard-welcome { padding: 29px 32px; margin-bottom: 34px; border-color: var(--px-line); border-radius: var(--px-radius); background: radial-gradient(ellipse at 85% 20%, #28557845, transparent 54%), linear-gradient(120deg, #11151d, #121a24); box-shadow: 0 18px 45px #0003; }
+.site-shell:not(.is-home) .dashboard-welcome h1, .site-shell:not(.is-home) .shop-top h1 { color: var(--px-ink); }
+.site-shell:not(.is-home) .dashboard-welcome h1 span { color: var(--px-blue); }
+.site-shell:not(.is-home) .dashboard-welcome p:not(.eyebrow), .site-shell:not(.is-home) .shop-top p:not(.eyebrow) { color: var(--px-muted); }
+.site-shell:not(.is-home) .dashboard-page>.section-heading h2, .site-shell:not(.is-home) .section-heading h2 { color: var(--px-ink); }
+.site-shell:not(.is-home) .action-card { min-height: 204px; border-color: var(--px-line); border-radius: 12px; color: var(--px-ink); background: linear-gradient(150deg, #151922, #0f1218); box-shadow: 0 14px 38px #0002; }
+.site-shell:not(.is-home) .action-card:hover { border-color: #536577; box-shadow: 0 18px 40px #0005, 0 0 25px #5d8db018; }
+.site-shell:not(.is-home) .action-card-quiet { background: #11151c; }
+.site-shell:not(.is-home) .action-icon, .site-shell:not(.is-home) .metric-icon, .site-shell:not(.is-home) .empty-icon { color: var(--px-blue); background: #1c2b3a; }
+.site-shell:not(.is-home) .card-kicker, .site-shell:not(.is-home) .metric-label { color: #8e9bab; }
+.site-shell:not(.is-home) .action-card p, .site-shell:not(.is-home) .shop-metrics small, .site-shell:not(.is-home) .empty-state p { color: var(--px-muted); }
+.site-shell:not(.is-home) .card-arrow { color: var(--px-blue); }
+.site-shell:not(.is-home) .shop-status { border-color: var(--px-line-strong); color: var(--px-muted); background: var(--px-panel); }
+.site-shell:not(.is-home) .shop-status i { background: #8bbca2; box-shadow: 0 0 10px #8bbca266; }
+.site-shell:not(.is-home) .shop-metrics article, .site-shell:not(.is-home) .queue-panel { border-color: var(--px-line); border-radius: 12px; color: var(--px-ink); background: var(--px-panel); box-shadow: 0 14px 38px #0002; }
+.site-shell:not(.is-home) .shop-metrics strong, .site-shell:not(.is-home) .queue-panel h3 { color: var(--px-ink); }
+.site-shell:not(.is-home) .queue-pill { color: var(--px-blue); background: #1b2b3a; }
+.site-shell:not(.is-home) .empty-state { border-color: var(--px-line-strong); background: #0d1015; }
+.site-shell:not(.is-home) .empty-icon { border-radius: 11px; }
+.site-shell:not(.is-home) .empty-note { color: var(--px-blue-soft); }
+.site-shell:not(.is-home) .placeholder-page { min-height: 570px; padding-top: 34px; padding-bottom: 54px; }
+.site-shell:not(.is-home) .back-link { color: var(--px-muted); }
+.site-shell:not(.is-home) .back-link:hover { color: var(--px-ink); }
+.site-shell:not(.is-home) .placeholder-card { margin-top: 56px; border-color: var(--px-line); border-radius: 16px; color: var(--px-ink); background: radial-gradient(ellipse at 100% 0%, #28557830, transparent 50%), linear-gradient(145deg, #151922, #0f1218); box-shadow: 0 24px 65px #0005; }
+.site-shell:not(.is-home) .placeholder-icon { color: var(--px-blue); background: #1c2b3a; }
+.site-shell:not(.is-home) .placeholder-card h1 { color: var(--px-ink); }
+.site-shell:not(.is-home) .placeholder-copy { color: var(--px-muted); }
+.site-shell:not(.is-home) .coming-soon { border: 1px solid var(--px-line); color: var(--px-blue); background: #141c26; }
+.site-shell:not(.is-home) .placeholder-footnote { border-top-color: var(--px-line); color: var(--px-subtle); }
+.site-shell:not(.is-home) a:focus-visible { outline: 2px solid var(--px-blue); outline-offset: 4px; }
+
+@media(max-width:760px) {
+  .site-shell:not(.is-home) { padding: 14px 0 18px; }
+  .site-shell:not(.is-home) .site-header, .site-shell:not(.is-home) main, .site-shell:not(.is-home) .site-footer { width: calc(100% - 28px); }
+  .site-shell:not(.is-home) .site-header { height: 64px; border-radius: 20px 20px 0 0; }
+  .site-shell:not(.is-home) .site-footer { min-height: 62px; border-radius: 0 0 20px 20px; }
+  .site-shell:not(.is-home) .header-inner, .site-shell:not(.is-home) .footer-inner { width: calc(100% - 32px); }
+  .site-shell:not(.is-home) .dashboard-page { padding-top: 28px; padding-bottom: 36px; }
+  .site-shell:not(.is-home) .dashboard-welcome { padding: 23px 20px; margin-bottom: 27px; }
+  .site-shell:not(.is-home) .placeholder-page { min-height: 500px; padding-top: 24px; }
+  .site-shell:not(.is-home) .placeholder-card { margin-top: 43px; }
+}

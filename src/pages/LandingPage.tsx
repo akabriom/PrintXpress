@@ -1,4 +1,4 @@
-import { ArrowRight, Check, FileText, Printer, ScanLine } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, FileText, Printer, ScanLine } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function LandingPage() {
@@ -9,6 +9,7 @@ export function LandingPage() {
         <h1 id="home-title">Your next print job<br /><span>starts here.</span></h1>
         <p className="home-hero-lede">Send a document ahead or scan in at the shop. Printing on campus, made easy.</p>
         <Link to="/student" className="button button-primary home-primary-cta">Open student portal <ArrowRight size={16} /></Link>
+        <a href="#print-options" className="home-scroll-link">Explore print options <ChevronDown size={15} /></a>
         <div className="home-feature-rail" aria-label="PrintXpress features">
           <span><FileText size={15} /> Print ahead</span><i />
           <span><ScanLine size={15} /> Walk-in QR</span><i />
@@ -18,7 +19,7 @@ export function LandingPage() {
       <div className="home-hero-glow" aria-hidden="true" />
     </section>
 
-    <section className="home-modes container" aria-labelledby="modes-title">
+    <section id="print-options" className="home-modes container" aria-labelledby="modes-title">
       <div className="home-section-intro">
         <p className="eyebrow">Two ways to get it done</p>
         <h2 id="modes-title">Print on your time.</h2>

@@ -146,6 +146,12 @@ h1,h2,h3,p { margin-top: 0; }
 .site-shell:not(.is-home) .shop-status { border-color:#ffffff70; background:#ffffff20; backdrop-filter:blur(12px); }
 .site-shell.is-home .home-mode-card { border-radius:18px; }
 
+/* Continuous portal backdrop: no hard break between hero and content bands. */
+html,body,#root { min-height:100%; background:#081a3a; }
+.site-shell:not(.is-home) { background:#081a3a; }
+.site-shell:not(.is-home) main { background-color:#081a3a; background-image:radial-gradient(ellipse 78% 38% at 50% 4%,#337dd777 0%,#2259a544 48%,transparent 100%),radial-gradient(ellipse 74% 55% at 50% 100%,#4890e255 0%,transparent 100%),linear-gradient(180deg,#081a3a 0%,#0b2550 24%,#123a75 51%,#1e5598 76%,#3479c3 100%); background-repeat:no-repeat; background-size:100% 100%; }
+.site-shell:not(.is-home) .portal-page { background:transparent; }
+
 /* One shared portal composition for student, shop, and account routes. */
 .site-shell:not(.is-home) main { min-height:calc(100svh - 76px); background:radial-gradient(ellipse at 50% 0%,#347cdb 0%,#16427f 28%,#091c3f 58%,#071637 100%); }
 .portal-page { width:min(1320px,calc(100% - 64px)); min-height:calc(100svh - 76px); padding:clamp(28px,5vw,66px) 0 80px; color:#f5f8ff; }
@@ -625,3 +631,9 @@ body { overflow-x:hidden; }
 .site-shell.is-home .home-mode-content strong { color:#fff; }.site-shell.is-home .home-mode-content>span:nth-child(2) { color:#d5e6fc; }.site-shell.is-home .home-mode-link,.site-shell.is-home .home-mode-walkin .home-mode-link { color:#b8dcff; }
 .site-shell.is-home .home-mode-card:hover { border-color:#d9edff; box-shadow:inset 0 1px #ffffff60,0 30px 70px #03133155; }
 @media(prefers-reduced-motion:reduce) { .site-shell.is-home .home-mode-card,.site-shell.is-home .home-mode-card > * { transition:none !important; opacity:1 !important; transform:none !important; } }
+
+/* Smooth, shared gradient field across shop, student and account pages. */
+html,body,#root { min-height:100%; background:#081a3a; }
+.site-shell:not(.is-home) { background:#081a3a; }
+.site-shell:not(.is-home) main { background-color:#081a3a; background-image:radial-gradient(ellipse 78% 38% at 50% 4%,#337dd777 0%,#2259a544 48%,transparent 100%),radial-gradient(ellipse 74% 55% at 50% 100%,#4890e255 0%,transparent 100%),linear-gradient(180deg,#081a3a 0%,#0b2550 24%,#123a75 51%,#1e5598 76%,#3479c3 100%); background-repeat:no-repeat; background-size:100% 100%; }
+.site-shell:not(.is-home) .portal-page { background:transparent; }

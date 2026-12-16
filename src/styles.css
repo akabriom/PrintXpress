@@ -382,3 +382,42 @@ h1,h2,h3,p { margin-top: 0; }
   .site-shell:not(.is-home) .placeholder-page { min-height: 500px; padding-top: 24px; }
   .site-shell:not(.is-home) .placeholder-card { margin-top: 43px; }
 }
+
+/* Undertone inspired blue, navy and porcelain system for every route. */
+:root { --tone-navy:#071637; --tone-blue:#3979ed; --tone-sky:#a9d6ff; --tone-paper:#f6f9ff; --tone-ink:#0b1831; --tone-muted:#687891; --tone-border:#dce6f3; }
+body { color:var(--tone-ink); background:#d9eaff; }
+.site-shell, .site-shell.is-home, .site-shell:not(.is-home) { min-height:100vh; padding:0; color:var(--tone-ink); background:linear-gradient(135deg,#d9eaff,#a8c9f4 52%,#dcecff); }
+.site-shell::before, .site-shell.is-home::before, .site-shell:not(.is-home)::before { display:none; }
+.site-shell .site-header, .site-shell.is-home .site-header, .site-shell:not(.is-home) .site-header { position:relative; z-index:5; width:min(1180px,calc(100% - 48px)); height:68px; margin:18px auto 0; border:1px solid #ffffff27; border-radius:18px; background:#081735e8; box-shadow:0 12px 38px #0716372b; backdrop-filter:blur(16px); }
+.site-shell main, .site-shell.is-home main, .site-shell:not(.is-home) main { width:min(1180px,calc(100% - 48px)); margin:0 auto; overflow:hidden; border:0; border-radius:0 0 18px 18px; background:var(--tone-paper); box-shadow:0 24px 64px #07163720; }
+.site-shell .site-footer, .site-shell.is-home .site-footer, .site-shell:not(.is-home) .site-footer { width:min(1180px,calc(100% - 48px)); margin:0 auto 18px; border:0; border-radius:0 0 18px 18px; background:#071637; }
+.site-shell .brand, .site-shell.is-home .brand, .site-shell:not(.is-home) .brand { color:#f7faff; }.site-shell .brand-light,.site-shell.is-home .brand-light,.site-shell:not(.is-home) .brand-light { color:#b5d5ff; }
+.site-shell .brand-mark,.site-shell.is-home .brand-mark,.site-shell:not(.is-home) .brand-mark { color:#fff; background:#3979ed; box-shadow:0 4px 15px #3979ed55; }
+.site-shell .header-nav,.site-shell.is-home .header-nav,.site-shell:not(.is-home) .header-nav { color:#d4e2f7; }.site-shell .header-nav .header-login,.site-shell.is-home .header-nav .header-login,.site-shell:not(.is-home) .header-nav .header-login { border-color:#ffffff36; color:white; background:#ffffff0d; border-radius:99px; }
+.site-shell .footer-inner,.site-shell.is-home .footer-inner,.site-shell:not(.is-home) .footer-inner { color:#acbedb; }
+.site-shell.is-home .landing-page { position:relative; padding-bottom:28px; color:#f9fbff; background:linear-gradient(180deg,#071637 0%,#123979 34%,#5599f6 70%,#ecf5ff 100%); }
+.site-shell.is-home .landing-page::before { content:""; position:absolute; inset:0 0 34%; opacity:.32; background:radial-gradient(ellipse at 50% 80%,#9ed8ff9e,transparent 58%),repeating-linear-gradient(90deg,transparent 0 17px,#b6d9ff25 18px 20px,transparent 21px 34px); mask-image:linear-gradient(transparent 8%,#000 64%,transparent); animation:none; }
+.site-shell.is-home .home-hero { min-height:590px; padding-top:76px; padding-bottom:48px; }
+.site-shell.is-home .home-hero h1 { color:#fff; }.site-shell.is-home .home-hero h1 span { color:#d1e8ff; }
+.site-shell.is-home .home-hero-lede { color:#d5e6ff; }.site-shell.is-home .home-hero-badge { border-color:#ffffff36; color:#e5f1ff; background:#ffffff12; }
+.site-shell.is-home .home-badge-icon { color:#fff; background:#3979ed; }.site-shell.is-home .home-primary-cta { color:#071637; background:#fff; box-shadow:0 10px 30px #b5dcff50; }
+.site-shell.is-home .home-hero-glow { background:radial-gradient(ellipse,#67a8ff82,transparent 72%); filter:blur(22px); }
+.site-shell.is-home .home-feature-rail { color:#d4e5ff; }.site-shell.is-home .home-feature-rail svg { color:#b9dcff; }
+.site-shell.is-home .home-modes { border-color:#ffffff38; }
+.site-shell.is-home .home-section-intro .eyebrow { color:#c6e1ff; }.site-shell.is-home .home-section-intro h2 { color:#fff; }.site-shell.is-home .home-section-intro p:last-child { color:#d3e5ff; }
+.site-shell.is-home .home-mode-card { border-color:#ffffff52; background:linear-gradient(145deg,#f9fbff,#e9f3ff); box-shadow:0 18px 48px #06163748; }
+.site-shell.is-home .home-mode-card:hover { border-color:#fff; box-shadow:0 22px 55px #0616375c; }
+.site-shell.is-home .home-mode-index { color:#3979ed; }.site-shell.is-home .home-mode-content strong { color:#0b1831; }.site-shell.is-home .home-mode-content>span:nth-child(2) { color:#687891; }.site-shell.is-home .home-mode-link,.site-shell.is-home .home-mode-walkin .home-mode-link { color:#2863c5; }
+.site-shell.is-home .home-brand-statement { border-color:#dce6f3; background:#f7faffed; box-shadow:0 16px 40px #07163718; }.site-shell.is-home .home-brand-message p { color:#3979ed; }.site-shell.is-home .home-brand-message h2 { color:#0b1831; }.site-shell.is-home .home-brand-points span { color:#52637d; }.site-shell.is-home .home-brand-points b { color:#3979ed; }.site-shell.is-home .home-closing-cta { color:white; background:#3979ed; }
+.site-shell:not(.is-home) main { background:linear-gradient(180deg,#071637 0 280px,#f6f9ff 280px); }
+.site-shell:not(.is-home) .dashboard-welcome { border-color:#ffffff2b; background:radial-gradient(ellipse at 50% 110%,#4e91ef 0%,#1c4d9d 40%,#071637 100%); box-shadow:0 18px 45px #07163733; }
+.site-shell:not(.is-home) .dashboard-welcome h1,.site-shell:not(.is-home) .shop-top h1 { color:#fff; }.site-shell:not(.is-home) .dashboard-welcome h1 span { color:#b9dcff; }
+.site-shell:not(.is-home) .dashboard-welcome .eyebrow { color:#b9dcff; }.site-shell:not(.is-home) .dashboard-welcome p:not(.eyebrow),.site-shell:not(.is-home) .shop-top p:not(.eyebrow) { color:#d1e1f8; }
+.site-shell:not(.is-home) .action-card,.site-shell:not(.is-home) .shop-metrics article,.site-shell:not(.is-home) .queue-panel { border-color:var(--tone-border); border-radius:15px; color:var(--tone-ink); background:#fff; box-shadow:0 10px 28px #12366c0c; }
+.site-shell:not(.is-home) .action-card:hover { border-color:#8db9f5; box-shadow:0 14px 34px #3979ed1c; }.site-shell:not(.is-home) .action-card h3,.site-shell:not(.is-home) .shop-metrics strong,.site-shell:not(.is-home) .queue-panel h3 { color:var(--tone-ink); }
+.site-shell:not(.is-home) .action-card p,.site-shell:not(.is-home) .shop-metrics small,.site-shell:not(.is-home) .empty-state p { color:var(--tone-muted); }.site-shell:not(.is-home) .action-icon,.site-shell:not(.is-home) .metric-icon,.site-shell:not(.is-home) .empty-icon { color:#2863c5; background:#e8f2ff; }
+.site-shell:not(.is-home) .dashboard-page>.section-heading h2,.site-shell:not(.is-home) .section-heading h2 { color:var(--tone-ink); }.site-shell:not(.is-home) .dashboard-page .eyebrow { color:#3979ed; }
+.site-shell:not(.is-home) .shop-top .eyebrow { color:#c8e2ff; }.site-shell:not(.is-home) .shop-status { border-color:#ffffff42; color:#e3efff; background:#ffffff12; }
+.site-shell:not(.is-home) .queue-pill { color:#2863c5; background:#e8f2ff; }.site-shell:not(.is-home) .empty-state { border-color:#d7e4f4; background:#f8fbff; }.site-shell:not(.is-home) .empty-note { color:#3979ed; }
+.site-shell:not(.is-home) .placeholder-card { border-color:var(--tone-border); color:var(--tone-ink); background:white; box-shadow:0 22px 60px #07163722; }.site-shell:not(.is-home) .placeholder-card h1 { color:var(--tone-ink); }.site-shell:not(.is-home) .placeholder-copy { color:var(--tone-muted); }.site-shell:not(.is-home) .placeholder-icon { color:#2863c5; background:#e8f2ff; }.site-shell:not(.is-home) .coming-soon { border-color:#dce6f3; color:#2863c5; background:#eff6ff; }.site-shell:not(.is-home) .back-link { color:#d5e6ff; }
+@media(max-width:760px) { .site-shell .site-header,.site-shell.is-home .site-header,.site-shell:not(.is-home) .site-header,.site-shell main,.site-shell.is-home main,.site-shell:not(.is-home) main,.site-shell .site-footer,.site-shell.is-home .site-footer,.site-shell:not(.is-home) .site-footer { width:calc(100% - 24px); }.site-shell .site-header,.site-shell.is-home .site-header,.site-shell:not(.is-home) .site-header { margin-top:12px; }.site-shell .site-footer,.site-shell.is-home .site-footer,.site-shell:not(.is-home) .site-footer { margin-bottom:12px; }.site-shell.is-home .home-hero { min-height:480px; }.site-shell.is-home .home-mode-card { min-height:165px; } }

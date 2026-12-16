@@ -637,3 +637,22 @@ html,body,#root { min-height:100%; background:#081a3a; }
 .site-shell:not(.is-home) { background:#081a3a; }
 .site-shell:not(.is-home) main { background-color:#081a3a; background-image:radial-gradient(ellipse 78% 38% at 50% 4%,#337dd777 0%,#2259a544 48%,transparent 100%),radial-gradient(ellipse 74% 55% at 50% 100%,#4890e255 0%,transparent 100%),linear-gradient(180deg,#081a3a 0%,#0b2550 24%,#123a75 51%,#1e5598 76%,#3479c3 100%); background-repeat:no-repeat; background-size:100% 100%; }
 .site-shell:not(.is-home) .portal-page { background:transparent; }
+
+/* Portal immersion overrides: intentionally last so legacy light cards cannot win. */
+.site-shell:not(.is-home) main { background:#0a1f45 radial-gradient(ellipse at 50% 0%,#3d83d466 0%,transparent 58%); }
+.site-shell:not(.is-home) .portal-page { color:#f4f8ff; }
+.site-shell:not(.is-home) .portal-hero { border:1px solid #d8ebff55; background:radial-gradient(ellipse at 80% 100%,#4c91e66b,transparent 48%),linear-gradient(135deg,#0b2047d9,#215394ab); box-shadow:inset 0 1px #ffffff38,0 24px 60px #03133140; backdrop-filter:blur(24px) saturate(155%); -webkit-backdrop-filter:blur(24px) saturate(155%); }
+.site-shell:not(.is-home) .portal-hero h1,.site-shell:not(.is-home) .portal-content h2 { color:#f7faff; }
+.site-shell:not(.is-home) .portal-hero .eyebrow,.site-shell:not(.is-home) .portal-content .eyebrow { color:#a9d5ff; }
+.site-shell:not(.is-home) .portal-hero p:not(.eyebrow) { color:#d5e7ff; }
+.site-shell:not(.is-home) .portal-content { border:1px solid #d9ecff35; background:linear-gradient(145deg,#d9edff18,#81b9f00b); box-shadow:inset 0 1px #ffffff22,0 24px 64px #03133125; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+.site-shell:not(.is-home) .portal-content .action-card,.site-shell:not(.is-home) .portal-content .shop-metrics article,.site-shell:not(.is-home) .portal-content .queue-panel { color:#f4f8ff; border:1px solid #d9ecff55; background:linear-gradient(145deg,#d7eaff24,#8dbfff11); box-shadow:inset 0 1px #ffffff35,0 18px 44px #03133135; backdrop-filter:blur(22px) saturate(160%); -webkit-backdrop-filter:blur(22px) saturate(160%); }
+.site-shell:not(.is-home) .portal-content .action-card h3,.site-shell:not(.is-home) .portal-content .shop-metrics strong,.site-shell:not(.is-home) .portal-content .queue-panel h3 { color:#f7faff; }
+.site-shell:not(.is-home) .portal-content .action-card p,.site-shell:not(.is-home) .portal-content .shop-metrics small,.site-shell:not(.is-home) .portal-content .empty-state p { color:#c8dcf5; }
+.site-shell:not(.is-home) .portal-content .action-icon,.site-shell:not(.is-home) .portal-content .metric-icon,.site-shell:not(.is-home) .portal-content .empty-icon { color:#dcedff; border:1px solid #ffffff30; background:#c9e3ff20; }
+.site-shell:not(.is-home) .portal-content .card-kicker,.site-shell:not(.is-home) .portal-content .metric-label { color:#a9c9ee; }
+.site-shell:not(.is-home) .portal-content .queue-pill { color:#d7eaff; border:1px solid #ffffff38; background:#ffffff12; }
+.site-shell:not(.is-home) .portal-content .empty-state { border-color:#ffffff43; background:#081d4080; }
+.site-shell:not(.is-home) .portal-content .empty-note { color:#a9d5ff; }
+.site-shell:not(.is-home) .portal-auth { color:#f5f8ff; border-color:#d9ecff55; background:radial-gradient(ellipse at 80% 0%,#4b91e666,transparent 52%),linear-gradient(135deg,#0b2047e8,#215394c2); }
+.site-shell:not(.is-home) .portal-auth h1 { color:#fff; }.site-shell:not(.is-home) .portal-auth .placeholder-copy { color:#d5e7ff; }

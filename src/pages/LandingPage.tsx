@@ -1,7 +1,22 @@
 import { ArrowRight, Check, ChevronDown, FileText, Printer, ScanLine } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
 export function LandingPage() {
+  useEffect(() => {
+    const tiles = document.querySelectorAll<HTMLElement>('.home-mode-card')
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' })
+    tiles.forEach((tile) => observer.observe(tile))
+    return () => observer.disconnect()
+  }, [])
+
   return <div className="landing-page">
     <section className="home-hero container" aria-labelledby="home-title">
       <div className="home-hero-copy">

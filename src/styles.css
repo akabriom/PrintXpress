@@ -130,6 +130,21 @@ h1,h2,h3,p { margin-top: 0; }
 .route-transition { animation:route-arrive .38s ease-out both; }
 @keyframes route-arrive { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .route-transition { animation:none; } }
+
+/* Shared visual system across landing, student, shop, and account routes. */
+.site-shell:not(.is-home) main { background:linear-gradient(180deg,#0b2b5f 0,#2362b7 300px,#eaf3ff 520px,#f6f9ff 100%); }
+.site-shell:not(.is-home) .dashboard-page { color:#f7faff; }
+.site-shell:not(.is-home) .dashboard-welcome { border:1px solid #d9ecff58; background:linear-gradient(130deg,#10284dcc,#2c70c6ad),radial-gradient(ellipse at 78% 0,#a6d9ff65,transparent 54%); backdrop-filter:blur(22px) saturate(155%); -webkit-backdrop-filter:blur(22px) saturate(155%); box-shadow:inset 0 1px #ffffff50,0 22px 60px #061b3c40; }
+.site-shell:not(.is-home) .shop-top { min-height:230px; align-items:center; padding:28px clamp(8px,3vw,40px); }
+.site-shell:not(.is-home) .action-card,.site-shell:not(.is-home) .shop-metrics article,.site-shell:not(.is-home) .queue-panel,.site-shell:not(.is-home) .placeholder-card { border:1px solid #ffffffa8; border-radius:18px; background:linear-gradient(145deg,#ffffffc9,#e4f1ff9c); backdrop-filter:blur(24px) saturate(160%); -webkit-backdrop-filter:blur(24px) saturate(160%); box-shadow:inset 0 1px #fff,0 20px 54px #0d39721a; }
+.site-shell:not(.is-home) .action-card { color:#0b1831; }.site-shell:not(.is-home) .action-card h3,.site-shell:not(.is-home) .shop-metrics strong,.site-shell:not(.is-home) .queue-panel h3,.site-shell:not(.is-home) .placeholder-card h1 { color:#0b1831; }
+.site-shell:not(.is-home) .action-card p,.site-shell:not(.is-home) .shop-metrics small,.site-shell:not(.is-home) .empty-state p,.site-shell:not(.is-home) .placeholder-copy { color:#526782; }
+.site-shell:not(.is-home) .placeholder-page { min-height:calc(100svh - 76px); padding-bottom:48px; background:transparent; }
+.site-shell:not(.is-home) .placeholder-card { margin-top:48px; }
+.site-shell:not(.is-home) .back-link { color:#e2f0ff; }
+.site-shell:not(.is-home) .empty-state { border-color:#c8ddf5; background:#f4f8ffb8; }
+.site-shell:not(.is-home) .shop-status { border-color:#ffffff70; background:#ffffff20; backdrop-filter:blur(12px); }
+.site-shell.is-home .home-mode-card { border-radius:18px; }
 @media(max-width: 1000px) and (min-width: 621px) {
   .landing-page { min-height: calc(100svh - 122px); grid-template-rows: auto auto auto auto; }
   .home-modes { grid-template-columns: repeat(2, 1fr); }

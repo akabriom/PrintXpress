@@ -66,7 +66,7 @@ export function ShopDashboard() {
           <div className="action-card action-card-quiet">
             <span className="action-icon"><CreditCard size={18} /></span>
             <span className="card-kicker">PAYMENTS</span>
-            <h3>Payment dashboard</h3>
+            <h3>Payment dashboard</span>
             <p>Track payments and manage pricing updates.</p>
             <span className="card-arrow"><ArrowRight size={17} /></span>
           </div>

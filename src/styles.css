@@ -38,6 +38,10 @@
   --px-font-size-3xl: 29px;
   --px-font-size-4xl: 39px;
   --px-font-size-5xl: 58px;
+  /* Additional tone variables for portal styles */
+  --tone-ink: #f3f5f8;
+  --tone-muted: #a3a9b5;
+  --tone-border: #e5ebe6;
 }
 
 /* Base & Reset */

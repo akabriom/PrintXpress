@@ -1,0 +1,9 @@
+# PrintXpress card login
+
+1. On the API host, store a private UTF-8 CSV outside the project. Use the header `code,email` and one unique pair per student. Preserve leading zeros and match the full decoded QR text, including any URL. Only surrounding whitespace is removed. Never commit this file or send it to the browser.
+2. Copy backend/.env.example to backend/.env. Set CARD_CSV to its absolute path. Configure SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASSWORD and SMTP_FROM for a STARTTLS mail account. SHOP_EMAILS is an optional comma-separated staff allowlist. Staff must also have a registered card. Leave it empty to deny staff API actions.
+3. Locally set SECURE_COOKIE=false only for HTTP localhost. From backend install requirements and run `uvicorn app.main:app` with one worker. From the root run `npm ci` and `npm run dev`. Open http://localhost:5173/login. Use the same hostname for both services. Run `python -m unittest test_cards` in backend for offline tests.
+4. For phones serve both over HTTPS on the same site. Set VITE_API_BASE_URL to the API origin and CORS_ORIGINS to the exact web origin. Keep SECURE_COOKIE=true. A LAN IP over HTTP may block camera access.
+5. Test with a synthetic QR and an authorized test inbox. Choose Open camera or Choose QR photo, then Send email code. Enter the six digits and check the student dashboard. Sign out and revisit /student to confirm redirection. Unknown cards receive the same prompt but no mail.
+
+The code expires after five minutes or five failed guesses. Sessions expire after one hour. Restart the API to reload the roster and invalidate sessions. Requests, challenges, sessions and existing demo orders are in process memory. Use shared storage and production rate limits before scaling. Mail delivery runs in the background. Check mail-provider delivery logs if no code arrives. Do not log request bodies or roster data.

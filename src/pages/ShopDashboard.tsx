@@ -73,7 +73,7 @@ export function ShopDashboard() {
           <div className="action-card action-card-quiet">
             <span className="action-icon"><User size={18} /></span>
             <span className="card-kicker">STUDENTS</span>
-            <h3>Student access</span>
+            <h3>Student access</h3>
             <p>Manage QR codes and verification settings.</p>
             <span className="card-arrow"><ArrowRight size={17} /></span>
           </div>
@@ -104,6 +104,6 @@ export function ShopDashboard() {
           </div>
         </div>
       </section>
-    </div>
-  }
+    </section>
+  </div>
 }

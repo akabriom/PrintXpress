@@ -3,8 +3,9 @@ import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { ArrowRight, Camera, Mail, ScanLine, ImagePlus } from 'lucide-react'
 import './card.css'
 
-const api = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '')
+const api = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '')).replace(/\/$/, '')
 async function auth(path: string, data?: object) {
+  if (!api) throw Error('College sign-in is awaiting setup. Please contact the print desk.')
   const response = await fetch(api + '/api/auth/' + path, {
     credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(15000),
     ...(data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
@@ -146,3 +147,4 @@ export function CardLogin() {
     </form>
   </section>
 }
+

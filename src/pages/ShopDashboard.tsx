@@ -1,4 +1,4 @@
-import { ArrowUpRight, ClipboardList, Clock3, Printer, User, CheckCircle, XCircle, CreditCard } from 'lucide-react'
+import { ArrowUpRight, ArrowRight, ClipboardList, Clock3, Printer, User, CheckCircle, CreditCard } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 
 export function ShopDashboard() {

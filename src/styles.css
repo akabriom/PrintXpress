@@ -23,6 +23,7 @@
   --px-accent-secondary: #7565d8;
   --px-accent-secondary-hover: #8576e9;
   --px-radius: 14px;
+  --px-radius-lg: 18px;
   --px-gap-xs: 4px;
   --px-gap-sm: 8px;
   --px-gap-md: 12px;
@@ -42,6 +43,7 @@
   --tone-ink: #f3f5f8;
   --tone-muted: #a3a9b5;
   --tone-border: #e5ebe6;
+  --px-paper: #f6f9ff;
 }
 
 /* Base & Reset */

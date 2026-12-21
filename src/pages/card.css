@@ -1,0 +1,14 @@
+.card-entry {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(28px,6vh,90px) 16px;color:var(--px-ink)}
+.card-entry form {width:min(100%,450px);min-width:0;border:1px solid #ffffff26;border-radius:28px;padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,#1b2739,#0c101a 70%);box-shadow:0 24px 80px #0003}
+.card-entry h1 {font-size:clamp(28px,4vw,38px);letter-spacing:-.045em;line-height:1.1;margin:14px 0}
+.card-entry p:not(.eyebrow) {color:#bccadb;font-size:15px;line-height:1.55;margin-bottom:20px}
+.card-entry p[role=alert] {color:#ffbcaf}
+.card-view {position:relative;display:grid;place-items:center;background:radial-gradient(circle,#253e5f,#080d18);color:#c1defb;border-radius:18px;overflow:hidden;height:clamp(190px,30vh,300px);margin:22px 0}
+.card-view video {width:100%;height:100%;position:absolute;object-fit:contain}
+.card-view:after {content:"";position:absolute;height:78%;aspect-ratio:1;border:2px solid #b9d5ee9e;border-radius:18px;box-shadow:0 0 0 140px #0003}
+.card-entry button {display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;background:#c9e3fc;color:#101d30;padding:14px;font-weight:600;margin-top:14px}
+.card-entry button+button {color:#d6e6f7;background:transparent;border:1px solid #ffffff2b}
+.card-entry button:disabled {opacity:.55}
+.card-entry button:hover {filter:brightness(1.1)}
+.card-entry input:not([hidden]) {background:#101623;border:1px solid #536780;border-radius:12px;color:white;width:100%;font-size:26px;letter-spacing:.28em;text-align:center;padding:12px}
+.card-mail {margin:24px auto;color:#b9d5ee}

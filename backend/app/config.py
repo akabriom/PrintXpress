@@ -9,6 +9,15 @@ class Settings(BaseSettings):
     supabase_service_role_key: str = ""
     cors_origins: str = "http://localhost:5173"
 
+    card_csv: str = ""
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
+    secure_cookie: bool = True
+    shop_emails: str = ""
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     @property
@@ -23,3 +32,4 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+

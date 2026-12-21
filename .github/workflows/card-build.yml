@@ -1,0 +1,21 @@
+name: Check card login build
+on:
+  push:
+    branches: [student-card-login]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: python3 -m unittest test_cards
+        working-directory: backend

@@ -51,59 +51,59 @@ export function ShopDashboard() {
           </span>
         </div>
       </section>
-    </section>
 
-    {/* Shop Controls */}
-    <section className="portal-content">
-      <SectionHeading eyebrow="CONTROLS" title="Quick actions" />
-      <div className="action-grid">
-        <div className="action-card action-card-quiet">
-          <span className="action-icon"><Printer size={18} /></span>
-          <span className="card-kicker">MANAGE</span>
-          <h3>Printer status</h3>
-          <p>Check machine availability and maintenance schedules.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
+      {/* Shop Controls */}
+      <section className="portal-content">
+        <SectionHeading eyebrow="CONTROLS" title="Quick actions" />
+        <div className="action-grid">
+          <div className="action-card action-card-quiet">
+            <span className="action-icon"><Printer size={18} /></span>
+            <span className="card-kicker">MANAGE</span>
+            <h3>Printer status</h3>
+            <p>Check machine availability and maintenance schedules.</p>
+            <span className="card-arrow"><ArrowRight size={17} /></span>
+          </div>
+          <div className="action-card action-card-quiet">
+            <span className="action-icon"><CreditCard size={18} /></span>
+            <span className="card-kicker">PAYMENTS</span>
+            <h3>Payment dashboard</h3>
+            <p>Track payments and manage pricing updates.</p>
+            <span className="card-arrow"><ArrowRight size={17} /></span>
+          </div>
+          <div className="action-card action-card-quiet">
+            <span className="action-icon"><User size={18} /></span>
+            <span className="card-kicker">STUDENTS</span>
+            <h3>Student access</span>
+            <p>Manage QR codes and verification settings.</p>
+            <span className="card-arrow"><ArrowRight size={17} /></span>
+          </div>
         </div>
-        <div className="action-card action-card-quiet">
-          <span className="action-icon"><CreditCard size={18} /></span>
-          <span className="card-kicker">PAYMENTS</span>
-          <h3>Payment dashboard</h3>
-          <p>Track payments and manage pricing updates.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
-        </div>
-        <div className="action-card action-card-quiet">
-          <span className="action-icon"><User size={18} /></span>
-          <span className="card-kicker">STUDENTS</span>
-          <h3>Student access</h3>
-          <p>Manage QR codes and verification settings.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    {/* System Status */}
-    <section className="portal-content">
-      <SectionHeading eyebrow="SYSTEM STATUS" title="Current conditions" />
-      <div className="action-grid">
-        <div className="action-card">
-          <span className="action-icon"><CheckCircle size={18} /></span>
-          <span className="card-kicker">ALL SYSTEMS</span>
-          <h3>Online & Ready</h3>
-          <p>Printers and payment systems are operational.</p>
+      {/* System Status */}
+      <section className="portal-content">
+        <SectionHeading eyebrow="SYSTEM STATUS" title="Current conditions" />
+        <div className="action-grid">
+          <div className="action-card">
+            <span className="action-icon"><CheckCircle size={18} /></span>
+            <span className="card-kicker">ALL SYSTEMS</span>
+            <h3>Online & Ready</h3>
+            <p>Printers and payment systems are operational.</p>
+          </div>
+          <div className="action-card">
+            <span className="action-icon"><Clock3 size={18} /></span>
+            <span className="card-kicker">CURRENT TIME</span>
+            <h3>9:15 AM</h3>
+            <p>Shop opens at 8:00 AM. Peak hours: 10-12 PM.</p>
+          </div>
+          <div className="action-card">
+            <span className="action-icon"><Printer size={18} /></span>
+            <span className="card-kicker">QUEUE</span>
+            <h3>4 jobs waiting</h3>
+            <p>Estimated wait: 8 minutes</p>
+          </div>
         </div>
-        <div className="action-card">
-          <span className="action-icon"><Clock3 size={18} /></span>
-          <span className="card-kicker">CURRENT TIME</span>
-          <h3>9:15 AM</h3>
-          <p>Shop opens at 8:00 AM. Peak hours: 10-12 PM.</p>
-        </div>
-        <div className="action-card">
-          <span className="action-icon"><Printer size={18} /></span>
-          <span className="card-kicker">QUEUE</span>
-          <h3>4 jobs waiting</h3>
-          <p>Estimated wait: 8 minutes</p>
-        </div>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  }
 }

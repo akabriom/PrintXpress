@@ -1,10 +1,12 @@
+import * as React from 'react'
+
 export function StatCard({
   icon: Icon,
   label,
   value,
   subtitle
 }: {
-  icon: (props: any) => JSX.Element
+  icon: (props: any) => React.JSX.Element
   label: string
   value: string | number
   subtitle?: string

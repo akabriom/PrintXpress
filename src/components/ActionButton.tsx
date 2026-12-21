@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { Link } from 'react-router-dom'
 
 export function ActionButton({
@@ -10,7 +11,7 @@ export function ActionButton({
   quiet = false
 }: {
   href: string
-  icon: (props: any) => JSX.Element
+  icon: (props: any) => React.JSX.Element
   title: string
   description: string
   kicker?: string

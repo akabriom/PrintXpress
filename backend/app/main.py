@@ -3,13 +3,26 @@ from typing import Optional
 from datetime import datetime
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from app.login import router, student
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 
 settings = get_settings()
 app = FastAPI(title=settings.app_name, version="0.2.0")
+
+app.include_router(router)
+
+
+def is_staff(email: str):
+    return email in {item.strip().lower() for item in settings.shop_emails.split(",") if item.strip()}
+
+
+def staff(email: str = Depends(student)):
+    if not is_staff(email):
+        raise HTTPException(403, "Staff only")
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -45,12 +58,12 @@ orders_db: dict[str, dict] = {}
 
 
 @app.post("/api/orders", tags=["orders"])
-def create_order(order: dict) -> dict:
+def create_order(order: dict, email: str = Depends(student)) -> dict:
     """Create a new print order"""
     order_id = str(uuid4())[:8]
     new_order = {
         "id": order_id,
-        "student_id": order.get("student_id"),
+        "student_id": email,
         "document_name": order.get("document_name"),
         "pages": order.get("pages", 1),
         "copies": order.get("copies", 1),
@@ -68,23 +81,25 @@ def create_order(order: dict) -> dict:
 
 
 @app.get("/api/orders", tags=["orders"])
-def list_orders(status: Optional[str] = None) -> list[dict]:
+def list_orders(status: Optional[str] = None, email: str = Depends(student)) -> list[dict]:
     """List all orders, optionally filtered by status"""
-    orders = list(orders_db.values())
+    orders = [o for o in orders_db.values() if o['student_id'] == email or is_staff(email)]
     if status:
         orders = [o for o in orders if o["status"] == status]
     return orders
 
 
 @app.get("/api/orders/{order_id}", tags=["orders"])
-def get_order(order_id: str) -> dict:
+def get_order(order_id: str, email: str = Depends(student)) -> dict:
     """Get a specific order by ID"""
-    if order_id not in orders_db:
+    if order_id not in orders_db or (
+        orders_db[order_id]["student_id"] != email and not is_staff(email)
+    ):
         raise HTTPException(status_code=404, detail="Order not found")
     return orders_db[order_id]
 
 
-@app.put("/api/orders/{order_id}/accept", tags=["orders"])
+@app.put("/api/orders/{order_id}/accept", tags=["orders"], dependencies=[Depends(staff)])
 def accept_order(order_id: str) -> dict:
     """Accept an order for printing"""
     if order_id not in orders_db:
@@ -95,7 +110,7 @@ def accept_order(order_id: str) -> dict:
     return order
 
 
-@app.put("/api/orders/{order_id}/start", tags=["orders"])
+@app.put("/api/orders/{order_id}/start", tags=["orders"], dependencies=[Depends(staff)])
 def start_print(order_id: str) -> dict:
     """Start printing an accepted order"""
     if order_id not in orders_db:
@@ -106,7 +121,7 @@ def start_print(order_id: str) -> dict:
     return order
 
 
-@app.put("/api/orders/{order_id}/complete", tags=["orders"])
+@app.put("/api/orders/{order_id}/complete", tags=["orders"], dependencies=[Depends(staff)])
 def complete_order(order_id: str) -> dict:
     """Mark an order as ready for pickup"""
     if order_id not in orders_db:
@@ -117,7 +132,7 @@ def complete_order(order_id: str) -> dict:
     return order
 
 
-@app.put("/api/orders/{order_id}/collect", tags=["orders"])
+@app.put("/api/orders/{order_id}/collect", tags=["orders"], dependencies=[Depends(staff)])
 def collect_order(order_id: str) -> dict:
     """Mark an order as collected"""
     if order_id not in orders_db:
@@ -128,7 +143,7 @@ def collect_order(order_id: str) -> dict:
     return order
 
 
-@app.put("/api/orders/{order_id}/reject", tags=["orders"])
+@app.put("/api/orders/{order_id}/reject", tags=["orders"], dependencies=[Depends(staff)])
 def reject_order(order_id: str, reason: str = "Invalid document") -> dict:
     """Reject an order"""
     if order_id not in orders_db:
@@ -139,7 +154,7 @@ def reject_order(order_id: str, reason: str = "Invalid document") -> dict:
     return order
 
 
-@app.delete("/api/orders/{order_id}", tags=["orders"])
+@app.delete("/api/orders/{order_id}", tags=["orders"], dependencies=[Depends(staff)])
 def delete_order(order_id: str) -> dict:
     """Delete an order (after collection or rejection)"""
     if order_id not in orders_db:
@@ -148,7 +163,7 @@ def delete_order(order_id: str) -> dict:
     return {"message": "Order deleted successfully"}
 
 
-@app.post("/api/payments/confirm", tags=["payments"])
+@app.post("/api/payments/confirm", tags=["payments"], dependencies=[Depends(staff)])
 def confirm_payment(order_id: str) -> dict:
     """Confirm counter payment for a walk-in order"""
     if order_id not in orders_db:
@@ -159,7 +174,7 @@ def confirm_payment(order_id: str) -> dict:
     return order
 
 
-@app.get("/api/stats", tags=["stats"])
+@app.get("/api/stats", tags=["stats"], dependencies=[Depends(staff)])
 def get_stats() -> dict:
     """Get system statistics"""
     orders = list(orders_db.values())

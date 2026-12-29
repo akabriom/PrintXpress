@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, Outlet, useNavigate } from 'react-router-dom'
-import { ArrowRight, Camera, Mail, ScanLine, ImagePlus } from 'lucide-react'
+import { Link, Navigate, Outlet, useNavigate } from 'react-router-dom'
+import { ArrowRight, Camera, Mail, ScanLine, ImagePlus, AlertCircle, CheckCircle2 } from 'lucide-react'
 import './card.css'
 
 const api = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:8000' : '')).replace(/\/$/, '')
@@ -25,13 +25,34 @@ export function StudentAccess() {
     const timer = window.setInterval(check, 60000)
     return () => { active = false; clearInterval(timer) }
   }, [])
-  if (valid === undefined) return <p className="container">Checking session…</p>
+  if (valid === undefined) {
+    return (
+      <div className="session-check">
+        <div className="session-check-card">
+          <span className="spinner" aria-hidden="true" />
+          <span>Checking session…</span>
+        </div>
+      </div>
+    )
+  }
   return valid ? <Outlet /> : <Navigate replace to="/login" />
 }
 
 export function SignOut() {
   const navigate = useNavigate()
-  return <button className="header-login" onClick={() => auth('logout', {}).then(() => navigate('/login', {replace:true})).catch(() => alert('Could not sign out. Please retry.'))}>Sign out</button>
+  return (
+    <button
+      type="button"
+      className="header-btn header-btn-ghost"
+      onClick={() =>
+        auth('logout', {})
+          .then(() => navigate('/login', { replace: true }))
+          .catch(() => alert('Could not sign out. Please retry.'))
+      }
+    >
+      Sign out
+    </button>
+  )
 }
 
 export function CardLogin() {
@@ -128,23 +149,136 @@ export function CardLogin() {
     finally { setBusy(false) }
   }
 
-  return <section className="card-entry">
-    <form onSubmit={e => {e.preventDefault(); if (!busy && (code || challenge)) void submit()}}>
-      <p className="eyebrow">STUDENT SIGN IN · {challenge ? '02' : '01'} / 02</p>
-      <h1>{challenge ? 'Check your inbox' : code ? 'Card scanned' : 'Scan your library card'}</h1>
-      <p>{challenge ? 'If your card is registered, a six-digit code will arrive at your college email. It expires in 5 minutes.' : code ? 'Send a one-time code to the college email linked to this card.' : 'Centre the square QR code in the frame. Your camera image stays on this device.'}</p>
-      {challenge ? <><Mail className="card-mail"/><input autoFocus aria-label="Email code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required placeholder="000000" value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,''))}/></> :
-        <div className="card-view">{camera ? <video ref={video} muted playsInline/> : <ScanLine size={76} strokeWidth={1.2}/>}</div>}
-      {error && <p role="alert">{error}</p>}
-      {challenge || code ? <>
-        <button disabled={busy} type="submit">{busy ? 'Please wait…' : challenge ? 'Sign in' : 'Send email code'} <ArrowRight size={18}/></button>
-        <button disabled={busy} type="button" onClick={()=>{setChallenge('');setPin('');setCode('');setError('')}}>Scan again</button>
-      </> : <>
-        <button disabled={busy} type="button" onClick={()=>{setError('');setCamera(!camera)}}><Camera size={18}/>{camera ? 'Stop camera' : 'Open camera'}</button>
-        {!camera && <button type="button" disabled={busy} onClick={()=>file.current?.click()}><ImagePlus size={18}/>Choose QR photo</button>}
-        <input hidden ref={file} type="file" accept="image/*" onChange={e=>{const image=e.target.files?.[0]; if(image) void photo(image); e.target.value=''}}/>
-      </>}
-    </form>
-  </section>
-}
+  return (
+    <section className="card-entry">
+      <form
+        className="card-entry-form"
+        onSubmit={e => {
+          e.preventDefault()
+          if (!busy && (code || challenge)) void submit()
+        }}
+      >
+        <div className="card-step-row">
+          <p className="eyebrow">Student Sign In · {challenge ? '02' : '01'} / 02</p>
+          <span className="card-step-dots" aria-hidden="true">
+            <i className="is-active" />
+            <i className={challenge ? 'is-active' : ''} />
+          </span>
+        </div>
 
+        <h1>{challenge ? 'Check your inbox' : code ? 'Card scanned' : 'Scan your library card'}</h1>
+        <p className="card-entry-desc">
+          {challenge
+            ? 'If your card is registered, a six-digit code will arrive at your college email. It expires in 5 minutes.'
+            : code
+              ? 'Send a one-time verification code to the college email linked to this card.'
+              : 'Centre the square QR code in the frame. Your camera image stays on this device.'}
+        </p>
+
+        {challenge ? (
+          <>
+            <div className="card-mail-wrap">
+              <Mail size={24} strokeWidth={1.7} />
+            </div>
+            <input
+              className="card-otp-input"
+              autoFocus
+              aria-label="Email code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxLength={6}
+              required
+              placeholder="000000"
+              value={pin}
+              onChange={e => setPin(e.target.value.replace(/\D/g, ''))}
+            />
+          </>
+        ) : (
+          <div className="card-view">
+            {camera ? (
+              <video ref={video} muted playsInline />
+            ) : code ? (
+              <CheckCircle2 size={60} strokeWidth={1.5} color="#34d399" />
+            ) : (
+              <ScanLine size={64} strokeWidth={1.2} />
+            )}
+            <span className={`card-reticle${code ? ' is-ready' : ''}`} aria-hidden="true" />
+          </div>
+        )}
+
+        {error && (
+          <p className="card-error" role="alert">
+            <AlertCircle size={16} />
+            <span>{error}</span>
+          </p>
+        )}
+
+        <div className="card-actions">
+          {challenge || code ? (
+            <>
+              <button className="btn btn-primary" disabled={busy} type="submit">
+                {busy ? 'Please wait…' : challenge ? 'Sign in' : 'Send email code'}
+                <ArrowRight size={16} />
+              </button>
+              <button
+                className="btn btn-secondary"
+                disabled={busy}
+                type="button"
+                onClick={() => {
+                  setChallenge('')
+                  setPin('')
+                  setCode('')
+                  setError('')
+                }}
+              >
+                Scan again
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                className="btn btn-primary"
+                disabled={busy}
+                type="button"
+                onClick={() => {
+                  setError('')
+                  setCamera(!camera)
+                }}
+              >
+                <Camera size={16} />
+                {camera ? 'Stop camera' : 'Open camera'}
+              </button>
+              {!camera && (
+                <button
+                  className="btn btn-secondary"
+                  type="button"
+                  disabled={busy}
+                  onClick={() => file.current?.click()}
+                >
+                  <ImagePlus size={16} />
+                  Choose QR photo
+                </button>
+              )}
+              <input
+                hidden
+                ref={file}
+                type="file"
+                accept="image/*"
+                onChange={e => {
+                  const image = e.target.files?.[0]
+                  if (image) void photo(image)
+                  e.target.value = ''
+                }}
+              />
+            </>
+          )}
+        </div>
+
+        <p className="card-note">
+          Operating the print desk? <Link to="/shop">Open shop dashboard preview</Link>
+        </p>
+      </form>
+    </section>
+  )
+}

@@ -1,87 +1,127 @@
-import { ArrowRight, Clock3, FileClock, Printer, ScanLine, PlusCircle } from 'lucide-react'
+import {
+  LayoutDashboard,
+  FileUp,
+  ScanLine,
+  Clock3,
+  BookOpen,
+  ShoppingBag,
+  Sparkles,
+  Printer,
+  FileClock,
+  PlusCircle,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PortalLayout, type PortalNavItem } from '../components/PortalLayout'
 import { SectionHeading } from '../components/SectionHeading'
+import { ActionButton } from '../components/ActionButton'
+import { StatCard } from '../components/StatCard'
+
+export const STUDENT_NAV: PortalNavItem[] = [
+  { label: 'Overview', to: '/student', icon: LayoutDashboard },
+  { label: 'Remote print', to: '/student/remote-print', icon: FileUp },
+  { label: 'Walk-in QR', to: '/student/walk-in', icon: ScanLine },
+  { label: 'Orders', to: '/student/orders', icon: Clock3 },
+  { label: 'SmartPrep', icon: Sparkles, planned: true },
+  { label: 'Unified cart', icon: ShoppingBag, planned: true },
+  { label: 'ClassroomSync', icon: BookOpen, planned: true },
+]
 
 export function StudentDashboard() {
-  return <div className="portal-page student-page container">
-    {/* Welcome Banner */}
-    <section className="portal-hero">
-      <div>
-        <p className="eyebrow">STUDENT PORTAL</p>
-        <h1>Your campus printing,<br /><span>in one place.</span></h1>
-        <p>Pick a print option to get started. Your orders and updates will live here.</p>
-      </div>
-      <div className="portal-mark">
-        <Printer size={24} />
-        <span>MADE FOR<br />CAMPUS</span>
-      </div>
-    </section>
+  return (
+    <PortalLayout
+      label="Student Portal"
+      items={STUDENT_NAV}
+      footnote="UI foundation. Upload, SmartPrep, cart, and live tracking connect in the next stages."
+    >
+      <section className="portal-hero">
+        <div className="portal-hero-copy">
+          <p className="eyebrow">Student Workspace</p>
+          <h1>
+            Your campus printing,
+            <br />
+            <span>in one place.</span>
+          </h1>
+          <p>
+            Choose remote or walk-in printing to prepare an order. Your live status and history will appear here.
+          </p>
+        </div>
+        <span className="portal-status-pill">
+          <span className="live-dot live-dot-violet" />
+          Foundation preview
+        </span>
+      </section>
 
-    {/* Quick Action Grid */}
-    <section className="portal-content">
-      <SectionHeading eyebrow="Get started" title="What would you like to do?" />
-      <div className="action-grid">
-        <Link to="/student/remote-print" className="action-card">
-          <span className="action-icon"><FileClock /></span>
-          <span className="card-kicker">PRINT AHEAD</span>
-          <h3>Remote printing</h3>
-          <p>Send your document before you arrive. Configure options and schedule pickup.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
-        </Link>
+      <section className="metrics-grid" aria-label="Printing summary">
+        <StatCard
+          icon={FileClock}
+          label="Pages printed"
+          value="—"
+          subtitle="Appears once orders connect"
+        />
+        <StatCard
+          icon={Clock3}
+          label="Active order"
+          value="—"
+          subtitle="Live ETA tracking coming soon"
+        />
+        <StatCard
+          icon={Printer}
+          label="Default setup"
+          value="—"
+          subtitle="Most-used print preference"
+        />
+      </section>
 
-        <Link to="/student/walk-in" className="action-card">
-          <span className="action-icon"><ScanLine /></span>
-          <span className="card-kicker">AT THE SHOP</span>
-          <h3>Walk-in printing</h3>
-          <p>Start an order when you're at the print shop. Pay and print instantly.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
-        </Link>
+      <section>
+        <SectionHeading eyebrow="Quick actions" title="What would you like to do?" />
+        <div className="action-grid">
+          <ActionButton
+            href="/student/remote-print"
+            icon={FileUp}
+            kicker="Print ahead"
+            title="Remote printing"
+            description="Upload a PDF before reaching the shop, configure options, and pick a pickup slot."
+            arrow
+          />
+          <ActionButton
+            href="/student/walk-in"
+            icon={ScanLine}
+            kicker="At the counter"
+            title="Walk-in QR"
+            description="Start an order when you arrive at the Xerox shop. Pay online or at the counter."
+            arrow
+            tone="emerald"
+          />
+          <ActionButton
+            href="/student/orders"
+            icon={Clock3}
+            kicker="Activity"
+            title="Order history"
+            description="Check past print settings, order tokens, statuses, and pickup readiness."
+            arrow
+            quiet
+          />
+        </div>
+      </section>
 
-        <Link to="/student/orders" className="action-card action-card-quiet">
-          <span className="action-icon"><Clock3 /></span>
-          <span className="card-kicker">YOUR ACTIVITY</span>
-          <h3>Order history</h3>
-          <p>See the status of your campus print orders and reorder easily.</p>
-          <span className="card-arrow"><ArrowRight size={17} /></span>
-        </Link>
-      </div>
-    </section>
-
-    {/* Recent Orders Section */}
-    <section className="portal-content">
-      <SectionHeading eyebrow="YOUR ORDERS" title="Recent orders" />
-      <div className="empty-state">
-        <div className="empty-icon"><Printer size={21} /></div>
-        <h3>No recent orders</h3>
-        <p>Your print orders will appear here once you submit your first one.</p>
-        <Link to="/student/remote-print" className="empty-note">
-          <PlusCircle size={14} /> Start a new print job
-        </Link>
-      </div>
-    </section>
-
-    {/* Quick Stats */}
-    <section className="portal-content">
-      <div className="shop-metrics">
-        <article>
-          <span className="metric-icon"><FileClock size={18} /></span>
-          <span className="metric-label">TOTAL PRINTED</span>
-          <strong>—</strong>
-          <small>Since you started using PrintXpress</small>
-        </article>
-        <article>
-          <span className="metric-icon"><Clock3 size={18} /></span>
-          <span className="metric-label">SAVINGS</span>
-          <strong>—</strong>
-          <small>Estimated time saved vs in-person</small>
-        </article>
-        <article>
-          <span className="metric-icon"><Printer size={18} /></span>
-          <span className="metric-label">FAVORITE</span>
-          <strong>—</strong>
-          <small>Most used print settings</small>
-        </article>
-      </div>
-    </section>
-  </div>
+      <section className="panel-card">
+        <div className="panel-head">
+          <SectionHeading eyebrow="Your orders" title="Recent orders" />
+          <span className="preview-tag">Not connected</span>
+        </div>
+        <div className="empty-state">
+          <div className="empty-icon">
+            <Printer size={20} />
+          </div>
+          <h3>No orders yet</h3>
+          <p>
+            Once order submission and database storage are wired up, your active jobs and tokens will appear here in real time.
+          </p>
+          <Link to="/student/remote-print" className="empty-note">
+            <PlusCircle size={14} /> Preview remote print flow
+          </Link>
+        </div>
+      </section>
+    </PortalLayout>
+  )
 }

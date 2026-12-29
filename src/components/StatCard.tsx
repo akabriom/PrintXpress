@@ -1,20 +1,24 @@
-import * as React from 'react'
+import type { LucideIcon } from 'lucide-react'
 
 export function StatCard({
   icon: Icon,
   label,
   value,
-  subtitle
+  subtitle,
 }: {
-  icon: (props: any) => React.JSX.Element
+  icon: LucideIcon
   label: string
   value: string | number
   subtitle?: string
 }) {
   return (
-    <article className="shop-metrics-article">
-      <span className="metric-icon"><Icon size={18} /></span>
-      <span className="metric-label">{label}</span>
+    <article className="metric-card">
+      <div className="metric-card-top">
+        <span className="metric-label">{label}</span>
+        <span className="metric-icon">
+          <Icon size={16} />
+        </span>
+      </div>
       <strong className="metric-value">{value}</strong>
       {subtitle && <small className="metric-sub">{subtitle}</small>}
     </article>
